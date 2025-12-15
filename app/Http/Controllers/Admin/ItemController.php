@@ -33,7 +33,7 @@ class ItemController extends Controller
             'name' => 'required|unique:items|max:255',
             'description' => 'nullable',
             'price' => 'required|numeric|min:0.01',
-            'is_available' => 'nullable|boolean',
+            'is_available' => 'nullable',
             'image_file' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // FILE VALIDATION (2MB Max)
         ]);
 
@@ -47,7 +47,7 @@ class ItemController extends Controller
             'name' => $validated['name'],
             'description' => $validated['description'],
             'price' => $validated['price'],
-            'is_available' => $request->has('is_available'),
+            'is_available' => $request->boolean('is_available'),
             'image' => $imagePath,
         ]);
 
@@ -69,7 +69,7 @@ class ItemController extends Controller
             'name' => 'required|max:255|unique:items,name,'.$item->id,
             'description' => 'nullable',
             'price' => 'required|numeric|min:0.01',
-            'is_available' => 'nullable|boolean',
+            'is_available' => 'nullable',
             'image_file' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
@@ -89,7 +89,7 @@ class ItemController extends Controller
             'name' => $validated['name'],
             'description' => $validated['description'],
             'price' => $validated['price'],
-            'is_available' => $request->has('is_available'),
+            'is_available' => $request->boolean('is_available'),
             'image' => $imagePath,
         ]);
 

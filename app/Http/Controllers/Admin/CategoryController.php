@@ -28,13 +28,13 @@ class CategoryController extends Controller
         $request->validate([
             'name' => 'required|unique:categories|max:255',
             'description' => 'nullable',
-            'is_active' => 'nullable|boolean',
+            'is_active' => 'nullable',
         ]);
 
         Category::create([
             'name' => $request->name,
             'description' => $request->description,
-            'is_active' => $request->has('is_active') ? true : true, // Default to true if not present
+            'is_active' => $request->boolean('is_active'),
         ]);
 
         return redirect()->route('admin.categories.index')->with('success', 'Category created successfully!');
@@ -52,13 +52,13 @@ class CategoryController extends Controller
         $request->validate([
             'name' => 'required|max:255|unique:categories,name,'.$category->id,
             'description' => 'nullable',
-            'is_active' => 'nullable|boolean',
+            'is_active' => 'nullable',
         ]);
 
         $category->update([
             'name' => $request->name,
             'description' => $request->description,
-            'is_active' => $request->has('is_active'),
+            'is_active' => $request->boolean('is_active'),
         ]);
 
         return redirect()->route('admin.categories.index')->with('success', 'Category updated successfully!');
