@@ -49,7 +49,7 @@ A comprehensive Laravel-based Canteen Management System with role-based authenti
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/canteen-management-system.git
+git clone https://github.com/farhanmuhammadbashir-ship-it/Canteen-Management-System.git
 cd canteen-management-system
 ```
 
@@ -78,10 +78,10 @@ DB_USERNAME=your_username
 DB_PASSWORD=your_password
 
 MAIL_MAILER=smtp
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=587
-MAIL_USERNAME=your_email@gmail.com
-MAIL_PASSWORD=your_app_password
+MAIL_HOST=smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=your_mailtrap_username
+MAIL_PASSWORD=your_mailtrap_password
 MAIL_ENCRYPTION=tls
 MAIL_FROM_ADDRESS=your_email@gmail.com
 MAIL_FROM_NAME="${APP_NAME}"
@@ -215,9 +215,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👨‍💻 Author
 
-**Your Name**
-- GitHub: [@your-username](https://github.com/your-username)
-- Email: your-email@example.com
+**Farhan Muhammad Bashir**
+- GitHub: [@farhanmuhammadbashir-ship-it](https://github.com/farhanmuhammadbashir-ship-it)
+- Email: farhanmuhammadbashir@gmail.com
 
 ## 🙏 Acknowledgments
 
