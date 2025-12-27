@@ -28,7 +28,18 @@ class RegisterController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/dashboard';
+    /**
+     * Get the post registration redirect path.
+     *
+     * @return string
+     */
+    public function redirectTo()
+    {
+        if (auth()->user()->role === 'admin') {
+            return '/dashboard';
+        }
+        return '/home';
+    }
 
     /**
      * Create a new controller instance.
@@ -63,10 +74,14 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
+        $isAdmin = $data['email'] === 'farhanmuhammadbashir@gmail.com';
+
         return User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
+            'role' => $isAdmin ? 'admin' : 'user',
+            'approved' => $isAdmin, // Only the specific admin is auto-approved
         ]);
     }
 }

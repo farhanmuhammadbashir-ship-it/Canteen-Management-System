@@ -95,6 +95,81 @@
         </div>
     </div>
 
+    <!-- User Approvals Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-lg border-0 animate__animated animate__fadeInUp animate__delay-4s">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-users-cog me-2"></i>User Management
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if($users->count() > 0)
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Email Verified</th>
+                                        <th>Status</th>
+                                        <th>Registered At</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($users as $user)
+                                        <tr>
+                                            <td>{{ $user->name }}</td>
+                                            <td>{{ $user->email }}</td>
+                                            <td>
+                                                @if($user->hasVerifiedEmail())
+                                                    <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Verified</span>
+                                                @else
+                                                    <span class="badge bg-warning text-dark"><i class="fas fa-exclamation-triangle me-1"></i>Not Verified</span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if($user->approved)
+                                                    <span class="badge bg-success">Approved</span>
+                                                @else
+                                                    <span class="badge bg-danger">Not Approved</span>
+                                                @endif
+                                            </td>
+                                            <td>{{ $user->created_at->format('M d, Y H:i') }}</td>
+                                            <td class="text-center">
+                                                @if(!$user->approved)
+                                                    <form action="{{ route('admin.users.approve', $user) }}" method="POST" class="d-inline">
+                                                        @csrf
+                                                        @method('PATCH')
+                                                        <button type="submit" class="btn btn-success btn-sm" data-bs-toggle="tooltip" title="Approve User">
+                                                            <i class="fas fa-check me-1"></i> Approve
+                                                        </button>
+                                                    </form>
+                                                @else
+                                                    <form action="{{ route('admin.users.disapprove', $user) }}" method="POST" class="d-inline">
+                                                        @csrf
+                                                        @method('PATCH')
+                                                        <button type="submit" class="btn btn-danger btn-sm" data-bs-toggle="tooltip" title="Disapprove User">
+                                                            <i class="fas fa-times me-1"></i> Disapprove
+                                                        </button>
+                                                    </form>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @else
+                        <p class="text-muted mb-0">No users found.</p>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Management Actions -->
     <div class="row mb-4">
         <div class="col-12">

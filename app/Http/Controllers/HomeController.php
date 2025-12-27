@@ -23,6 +23,9 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $categories = \App\Models\Category::all();
+        $items = \App\Models\Item::where('is_available', true)->get();
+
+        return view('home', compact('categories', 'items'));
     }
 }

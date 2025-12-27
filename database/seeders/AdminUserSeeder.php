@@ -11,23 +11,14 @@ class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Creates a default Admin user if one does not exist
+        // Creates the specific Admin user
         User::firstOrCreate(
-            ['email' => 'admin@example.com'],
+            ['email' => 'farhanmuhammadbashir@gmail.com'],
             [
-                'name' => 'Admin User',
+                'name' => 'Farhan Bashir',
                 'password' => Hash::make('password'),
                 'role' => 'admin',
-                'email_verified_at' => now(),
-            ]
-        );
-        // Creates a default regular user
-        User::firstOrCreate(
-            ['email' => 'user@canteen.com'],
-            [
-                'name' => 'Regular User',
-                'password' => Hash::make('password'),
-                'role' => 'user',
+                'approved' => true,
                 'email_verified_at' => now(),
             ]
         );

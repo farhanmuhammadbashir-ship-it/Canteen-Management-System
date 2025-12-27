@@ -20,6 +20,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'email',
         'password',
         'role', // This is the simple 'role' column we added to the migration
+        'approved',
     ];
 
     protected $hidden = [
@@ -30,11 +31,17 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'approved' => 'boolean',
     ];
 
     // Helper method for Role-Based System (using the simple 'role' column)
     public function isAdmin()
     {
         return $this->role === 'admin';
+    }
+
+    public function isApproved()
+    {
+        return (bool) $this->approved;
     }
 }

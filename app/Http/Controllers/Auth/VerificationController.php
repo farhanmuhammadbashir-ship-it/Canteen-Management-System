@@ -25,7 +25,18 @@ class VerificationController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/dashboard';
+    /**
+     * Get the post verification redirect path.
+     *
+     * @return string
+     */
+    public function redirectTo()
+    {
+        if (auth()->user()->role === 'admin') {
+            return '/dashboard';
+        }
+        return '/home';
+    }
 
     /**
      * Create a new controller instance.

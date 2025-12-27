@@ -10,13 +10,19 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AdminMiddleware
 {
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     */
     public function handle(Request $request, Closure $next): Response
     {
-        // Check if user is authenticated AND if the role is 'admin'
-        if (!Auth::check() || !Auth::user()->isAdmin()) {
-            return redirect()->route('dashboard')->with('error', 'Access Denied. Administrator privileges required.');
+        // Check if user is authenticated AND if their role is 'admin'
+        if (Auth::check() && Auth::user()->role === 'admin') {
+            return $next($request);
         }
 
-        return $next($request);
+        // Access denied
+        return redirect()->route('dashboard')->with('error', 'Access Denied. Administrator privileges required.');
     }
 }
