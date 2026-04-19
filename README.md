@@ -19,13 +19,13 @@ The application follows a standard MVC pattern with enhanced security and real-t
 
 ```mermaid
 graph TD
-    A[User/Admin Client] -->|AJAX/Vite| B[Laravel Web Server]
-    B --> C[Middleware: RBAC & Auth]
-    C --> D[Controllers]
-    D --> E[Eloquent Models]
-    E --> F[MySQL Database]
-    D --> G[Invoice Engine]
-    D --> H[Analytics Dashboard]
+    A["User/Admin Client"] -->|AJAX/Vite| B["Laravel Web Server"]
+    B --> C["Middleware: RBAC & Auth"]
+    C --> D["Controllers"]
+    D --> E["Eloquent Models"]
+    E --> F["MySQL Database"]
+    D --> G["Invoice Engine"]
+    D --> H["Analytics Dashboard"]
 
     style C fill:#f8d7da,stroke:#58151c,color:#58151c
     style G fill:#d1e7dd,stroke:#0a3622,color:#0a3622
