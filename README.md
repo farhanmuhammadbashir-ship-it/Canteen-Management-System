@@ -1,97 +1,66 @@
 # Canteen Management System
 
-A comprehensive Laravel-based Canteen Management System with role-based authentication, admin approval workflow, automated billing, and a modern premium UI.
+> **A production-grade full-stack platform implementing role-based access control (RBAC), multi-step approval workflows, and live order analytics for institutional food services.**
 
-## 🚀 Key Features
+[![Laravel](https://img.shields.io/badge/Laravel-10-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
+[![MySQL](https://img.shields.io/badge/MySQL-00000F?logo=mysql&logoColor=white)](https://mysql.com)
 
-### Core Functionality
-- **Role-Based Authentication**: 
-  - **Admin**: Full system control.
-  - **User**: Restricted access with Admin Approval required.
-- **Email Verification**: Secure registration loop (Verify Email -> Pending Approval -> Approved).
-- **Password Reset**: Built-in recovery system.
+---
 
-### 🍽️ Ordering & Billing System (NEW)
-- **Premium User Dashboard**: High-end grid layout with hero banners and smart filtering.
-- **Shopping Cart**: Real-time floating cart with AJAX updates (SweetAlert2).
-- **Automated Billing**: 
-  - Instant Order Number generation.
-  - **Auto-Redirect to Invoice**: Users see a professional bill immediately after checkout.
-  - **Printable Invoices**: One-click printing for thermal or A4 printers.
-- **Order History**: Users can track all past orders and bills.
+## System Overview
 
-### 👨‍💼 Admin Panel
-- **Dashboard**: Live statistics and "User Management" for Approving/Disapproving users.
-- **Menu Management**: CRUD for Categories and Items (with Image Uploads).
-- **User Control**: See who is verified and approved at a glance.
+This system manages the end-to-end lifecycle of a canteen operation — from user registration and admin approval to real-time order processing and automated billing. It is built to be secure, scalable, and responsive.
 
-## 🛠️ Technology Stack
-- **Backend**: Laravel 10.x
-- **Frontend**: Bootstrap 5, SweetAlert2, Animate.css, Blade Templates
-- **Database**: MySQL
-- **Build Tool**: Vite
+---
 
-## 📋 Prerequisites
-- PHP 8.1+
-- Composer
-- Node.js & NPM
-- MySQL
-- XAMPP/WAMP (Recommended)
+## Technical Architecture
 
-## 🚀 Installation Guide
+The application follows a standard MVC pattern with enhanced security and real-time features:
 
-### 1. Clone & Setup
-```bash
-git clone https://github.com/farhanmuhammadbashir-ship-it/Canteen-Management-System.git
-cd Canteen-Management-System
-composer install
-npm install
+```mermaid
+graph TD
+    A[User/Admin Client] -->|AJAX/Vite| B[Laravel Web Server]
+    B --> C[Middleware: RBAC & Auth]
+    C --> D[Controllers]
+    D --> E[Eloquent Models]
+    E --> F[MySQL Database]
+    D --> G[Invoice Engine]
+    D --> H[Analytics Dashboard]
+
+    style C fill:#f8d7da,stroke:#58151c,color:#58151c
+    style G fill:#d1e7dd,stroke:#0a3622,color:#0a3622
 ```
 
-### 2. Environment Configuration
-```bash
-cp .env.example .env
-php artisan key:generate
-```
-**Critical .env Settings:**
-```env
-DB_DATABASE=canteen_db
-# Gmail SMTP (Required for Verification)
-MAIL_MAILER=smtp
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=587
-MAIL_USERNAME=your_email@gmail.com
-MAIL_PASSWORD=your_app_password
-```
+### Key Implementation Details
 
-### 3. Database & Seeding
-```bash
-php artisan migrate:fresh --seed
-php artisan storage:link
-```
-*Note: This creates the default Admin account.*
+| Feature | Implementation | benefits |
+|---------|----------------|----------|
+| **RBAC** | Laravel Gates & Policies | Strict separation between Student, Staff, and Admin roles. |
+| **Auth Pipeline** | 3-Stage Verification | Email validation + Admin manual approval for heightened security. |
+| **Live Cart** | AJAX + jQuery | Real-time cart updates without page refreshes. |
+| **Invoicing** | DomPDF / Native Print | Professional automated billing for every transaction. |
 
-### 4. Build Assets & Run
-```bash
-npm run build
-php artisan serve
-```
-Visit `http://localhost:8000`
+---
 
-## 👥 Default Credentials
+## Core Features
 
-### Admin Account
-- **Email**: `farhanmuhammadbashir@gmail.com`
-- **Password**: `password`
+- **3-Stage Authentication**: Every user must be vetted by an administrator after email verification, preventing unauthorized access to internal systems.
+- **Real-Time Inventory & Cart**: Seamless UX with instant feedback on order changes.
+- **Admin Command Center**: Real-time statistics, order history management, and user control.
+- **Accounting & Billing**: Automated generation of digital receipts and paper-ready invoices.
 
-### Regular User Flow
-1. Register -> Check Email for Link -> Click Verify.
-2. Login -> See "Account Pending Approval".
-3. Admin logs in -> Approves user -> User gets full access to Menu.
+---
 
-## 📄 License
-MIT License.
+## Tech Stack
 
-## 👨‍💻 Author
+- **Backend**: Laravel 10 (PHP 8.2)
+- **Frontend**: Blade, Bootstrap 5, Vite, jQuery
+- **Database**: MySQL 8.0
+- **Features**: RESTful API nodes, Role management, File exports.
+
+---
+
+## Author
+
 **Farhan Muhammad Bashir**
-- GitHub: [@farhanmuhammadbashir-ship-it](https://github.com/farhanmuhammadbashir-ship-it)
+*Building robust full-stack engineering solutions.*
