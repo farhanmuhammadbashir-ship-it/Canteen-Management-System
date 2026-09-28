@@ -64,3 +64,11 @@ graph TD
 
 **Farhan Muhammad Bashir**
 *Building robust full-stack engineering solutions.*
+
+## Deployment
+
+This is a Laravel application, not a static Vite site. Vite builds the browser assets, while Laravel must run on a PHP web server with persistent storage and a MySQL-compatible database. Vercel does not provide the persistent PHP runtime and database required by this application, so importing this repository into Vercel alone will not produce a fully working login, ordering, or admin system.
+
+For a working prototype, deploy the Laravel application to Laravel Cloud, Render, Railway, or another PHP host, and provision a managed MySQL database. Set the production environment variables in the host dashboard, including `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, and the `DB_*` values. Run `php artisan migrate --force` during deployment, then run `php artisan storage:link` once when the host supports persistent public storage.
+
+The frontend build command is `npm ci && npm run build`. Never commit `.env`, production credentials, or uploaded files to Git.

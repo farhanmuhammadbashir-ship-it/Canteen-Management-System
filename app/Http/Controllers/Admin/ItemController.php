@@ -133,12 +133,18 @@ class ItemController extends Controller
     // API endpoint for user dashboard AJAX
     public function apiIndex(Request $request)
     {
-        $category_id = $request->get('category');
-        $query = $request->get('search');
-        $available = $request->get('available', '1'); // Default to available only
+        $validated = $request->validate([
+            'category' => ['nullable', 'integer', 'exists:categories,id'],
+            'search' => ['nullable', 'string', 'max:100'],
+            'available' => ['nullable', 'boolean'],
+        ]);
+
+        $category_id = $validated['category'] ?? null;
+        $query = $validated['search'] ?? null;
+        $available = $validated['available'] ?? true;
 
         $items = Item::with('category')
-            ->when($available === '1', function ($q) {
+            ->when($available, function ($q) {
                 $q->where('is_available', true);
             })
             ->when($query, function ($q) use ($query) {
@@ -149,6 +155,7 @@ class ItemController extends Controller
                 $q->where('category_id', $category_id);
             })
             ->latest()
+            ->limit(100)
             ->get();
 
         return response()->json($items);
